@@ -1,0 +1,170 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@property --beam-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes beam-spin {
+  to {
+    --beam-angle: 360deg;
+  }
+}
+
+@keyframes float-slow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes shimmer-sweep {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+:root {
+  --font-display: "Bricolage Grotesque", system-ui, sans-serif;
+  --font-body: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+html {
+  font-family: var(--font-body);
+  background-color: #090f1d;
+  color: #eef2f8;
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  overflow-x: hidden;
+  background-image:
+    radial-gradient(ellipse 70% 45% at 18% -5%, rgba(56, 189, 248, 0.13), transparent 65%),
+    radial-gradient(ellipse 60% 40% at 88% 8%, rgba(129, 140, 248, 0.12), transparent 60%),
+    radial-gradient(ellipse 55% 45% at 50% 105%, rgba(45, 212, 191, 0.08), transparent 65%);
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Flowing mechanical light wave along question & stimulus box outlines */
+.energy-box {
+  position: relative;
+  border-radius: 1.25rem;
+  isolation: isolate;
+}
+
+.energy-box::before {
+  content: "";
+  position: absolute;
+  inset: -1.5px;
+  border-radius: calc(1.25rem + 1.5px);
+  background: conic-gradient(
+    from var(--beam-angle),
+    rgba(255, 255, 255, 0.06) 0deg,
+    var(--beam-a, #38bdf8) 42deg,
+    var(--beam-b, #818cf8) 78deg,
+    rgba(255, 255, 255, 0.05) 128deg,
+    rgba(255, 255, 255, 0.04) 210deg,
+    var(--beam-b, #818cf8) 252deg,
+    var(--beam-a, #38bdf8) 290deg,
+    rgba(255, 255, 255, 0.06) 360deg
+  );
+  animation: beam-spin var(--beam-speed, 9s) linear infinite;
+  z-index: -2;
+  pointer-events: none;
+}
+
+.energy-box::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 1.25rem;
+  box-shadow:
+    0 0 22px -6px var(--beam-glow, rgba(56, 189, 248, 0.28)),
+    0 0 38px -12px var(--beam-glow-b, rgba(129, 140, 248, 0.22));
+  opacity: 0.7;
+  z-index: -3;
+  pointer-events: none;
+}
+
+.energy-box-inner {
+  position: relative;
+  border-radius: 1.25rem;
+  background: var(--box-surface, #0f172a);
+  z-index: 0;
+}
+
+.energy-box-soft::before {
+  opacity: 0.78;
+}
+
+.energy-box-soft::after {
+  opacity: 0.45;
+}
+
+/* Subtle architectural grid overlay for cover */
+.cover-grid {
+  background-image:
+    linear-gradient(to right, rgba(148, 163, 184, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.045) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+/* Smooth custom scrollbar inside sticky stimulus panel */
+.clean-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.clean-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.clean-scroll::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.25);
+  border-radius: 999px;
+}
+.clean-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.45);
+}
+
+.hero-gradient-text {
+  background: linear-gradient(110deg, #f8fafc 0%, #bae6fd 42%, #a5b4fc 74%, #99f6e4 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .energy-box::before,
+  .energy-box::after,
+  .hero-gradient-text {
+    animation: none;
+  }
+}
+
+/* Printable / focus polish */
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+a:focus-visible {
+  outline: 2px solid #38bdf8;
+  outline-offset: 2px;
+}

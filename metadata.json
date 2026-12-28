@@ -1,0 +1,6 @@
+{
+  "name": "Pemahaman Bacaan dan Menulis Gacor Mister Jonas 1",
+  "description": "Aplikasi web interaktif latihan soal dan simulasi Try Out SNBT 2027 Pemahaman Bacaan dan Menulis lengkap dengan pembahasan formal, cara cepat, narator suara, dan estimasi skor IRT.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
